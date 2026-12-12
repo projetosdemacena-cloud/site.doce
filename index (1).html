@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RaynhaCakes | Delícias que reinam em cada mordida</title>
+  <meta name="description" content="RaynhaCakes: bolos, brigadeiros, cupcakes e doces artesanais. Faça seu pedido direto pelo WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header class="header" id="topo">
+    <div class="container header__inner">
+      <a href="#topo" class="logo">👑 Raynha<span>Cakes</span></a>
+
+      <nav class="nav" id="nav">
+        <a href="#inicio">Início</a>
+        <a href="#catalogo">Cardápio</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="icon-btn" id="cartBtn" aria-label="Abrir carrinho">
+          🛒 <span class="badge" id="cartCount">0</span>
+        </button>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <span class="tag">Doces artesanais</span>
+          <h1>Delícias que reinam em cada mordida</h1>
+          <p>Bolos, brigadeiros, cupcakes e muito mais, feitos com carinho e ingredientes selecionados. Escolha, monte seu pedido e finalize pelo WhatsApp.</p>
+          <div class="hero__buttons">
+            <a href="#catalogo" class="btn btn--primary">Ver cardápio</a>
+            <a href="#sobre" class="btn btn--ghost">Conheça a Raynha</a>
+          </div>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <div class="hero__circle">🎂</div>
+          <span class="float f1">🧁</span>
+          <span class="float f2">🍫</span>
+          <span class="float f3">🍓</span>
+          <span class="float f4">🍩</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section class="features">
+      <div class="container features__grid">
+        <div class="feature"><span>🍰</span><h3>Feito na hora</h3><p>Produção artesanal com ingredientes frescos.</p></div>
+        <div class="feature"><span>🛵</span><h3>Entrega ou retirada</h3><p>Você escolhe a forma mais prática.</p></div>
+        <div class="feature"><span>💬</span><h3>Pedido pelo WhatsApp</h3><p>Rápido, simples e sem cadastro.</p></div>
+        <div class="feature"><span>💖</span><h3>Feito com amor</h3><p>Cada doce é preparado com carinho.</p></div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section class="catalog" id="catalogo">
+      <div class="container">
+        <div class="section-title">
+          <span class="tag">Nosso cardápio</span>
+          <h2>Escolha seus doces favoritos</h2>
+        </div>
+
+        <div class="toolbar">
+          <div class="filters" id="categoryFilters"></div>
+          <input type="search" id="searchInput" class="search" placeholder="🔎 Buscar doce..." aria-label="Buscar doce">
+        </div>
+
+        <div class="grid" id="productGrid"></div>
+        <p class="empty" id="emptyMessage" hidden>Nenhum doce encontrado. Tente outra busca. 🍬</p>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="about" id="sobre">
+      <div class="container about__inner">
+        <div class="about__art" aria-hidden="true">👩‍🍳</div>
+        <div>
+          <span class="tag">Sobre nós</span>
+          <h2>A doceria que trata cada pedido como realeza</h2>
+          <p>A RaynhaCakes nasceu da paixão por transformar momentos em memórias doces. Trabalhamos com receitas artesanais, ingredientes de qualidade e muito capricho na apresentação, para que cada mordida seja especial.</p>
+          <p>Encomendas para aniversários, casamentos e eventos também são bem-vindas. Fale com a gente pelo WhatsApp.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="contact" id="contato">
+      <div class="container contact__inner">
+        <h2>Vamos adoçar o seu dia?</h2>
+        <p>Chame a gente no WhatsApp para tirar dúvidas ou fazer encomendas especiais.</p>
+        <a href="#" class="btn btn--light" id="contactWhats" target="_blank" rel="noopener">💬 Falar no WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year"></span> RaynhaCakes. Todos os direitos reservados.</p>
+      <button class="link-btn" id="adminOpen">Área administrativa</button>
+    </div>
+  </footer>
+
+  <!-- OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- CARRINHO -->
+  <aside class="drawer" id="cartDrawer" aria-label="Carrinho de compras">
+    <div class="drawer__head">
+      <h3>🛒 Seu carrinho</h3>
+      <button class="icon-btn" id="cartClose" aria-label="Fechar carrinho">✕</button>
+    </div>
+    <div class="drawer__body" id="cartItems"></div>
+    <div class="drawer__foot">
+      <div class="total"><span>Total</span><strong id="cartTotal">R$ 0,00</strong></div>
+      <button class="btn btn--primary btn--block" id="checkoutBtn">Finalizar pedido</button>
+      <button class="link-btn" id="clearCart">Limpar carrinho</button>
+    </div>
+  </aside>
+
+  <!-- CHECKOUT -->
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal__box">
+      <button class="modal__close" data-close="checkoutModal" aria-label="Fechar">✕</button>
+      <h3 id="checkoutTitle">Finalizar pedido</h3>
+      <form id="checkoutForm" novalidate>
+        <label>Nome completo
+          <input type="text" id="cName" required placeholder="Seu nome">
+        </label>
+        <label>WhatsApp
+          <input type="tel" id="cPhone" required placeholder="(00) 00000-0000" inputmode="tel">
+        </label>
+
+        <fieldset>
+          <legend>Como deseja receber?</legend>
+          <label class="radio"><input type="radio" name="delivery" value="Entrega" checked> Entrega</label>
+          <label class="radio"><input type="radio" name="delivery" value="Retirada"> Retirada no local</label>
+        </fieldset>
+
+        <div id="addressFields">
+          <label>Endereço completo
+            <input type="text" id="cAddress" placeholder="Rua, número, bairro">
+          </label>
+          <label>Complemento / referência
+            <input type="text" id="cComplement" placeholder="Apto, ponto de referência...">
+          </label>
+        </div>
+
+        <label>Forma de pagamento
+          <select id="cPayment">
+            <option>Pix</option>
+            <option>Cartão na entrega</option>
+            <option>Dinheiro</option>
+          </select>
+        </label>
+
+        <label>Observações
+          <textarea id="cNotes" rows="3" placeholder="Ex.: data desejada, alergias, mensagem no bolo..."></textarea>
+        </label>
+
+        <p class="form-error" id="formError" hidden></p>
+        <button type="submit" class="btn btn--primary btn--block">Enviar pedido pelo WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN -->
+  <div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal__box modal__box--wide">
+      <button class="modal__close" data-close="adminModal" aria-label="Fechar">✕</button>
+      <h3 id="adminTitle">Área administrativa</h3>
+
+      <form id="loginForm" class="admin-login">
+        <label>Senha
+          <input type="password" id="adminPass" placeholder="Digite a senha" autocomplete="current-password">
+        </label>
+        <p class="form-error" id="loginError" hidden>Senha incorreta.</p>
+        <button type="submit" class="btn btn--primary btn--block">Entrar</button>
+      </form>
+
+      <div id="adminPanel" hidden>
+        <h4>Adicionar produto</h4>
+        <form id="productForm" class="admin-form">
+          <input type="text" id="pName" placeholder="Nome do doce" required>
+          <input type="text" id="pCategory" placeholder="Categoria (ex.: Bolos)" required>
+          <input type="number" id="pPrice" placeholder="Preço (ex.: 12.50)" step="0.01" min="0" required>
+          <input type="text" id="pEmoji" placeholder="Emoji (ex.: 🍰)" maxlength="4">
+          <input type="url" id="pImage" placeholder="Link da foto (opcional)">
+          <textarea id="pDesc" rows="2" placeholder="Descrição" required></textarea>
+          <button type="submit" class="btn btn--primary">Adicionar</button>
+        </form>
+
+        <h4>Produtos cadastrados</h4>
+        <div class="admin-list" id="adminList"></div>
+
+        <div class="admin-actions">
+          <button class="link-btn" id="resetProducts">Restaurar cardápio padrão</button>
+          <button class="link-btn" id="adminLogout">Sair</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AVISO -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
